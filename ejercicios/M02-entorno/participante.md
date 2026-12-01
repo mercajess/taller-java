@@ -12,4 +12,4 @@ Tu repositorio es público: la URL se la das al instructor; compartirla con tus 
 | Nombre completo | Jessica Mercado Barranco|
 | Usuario de GitHub |mercajess|
 | URL de mi repositorio | [https://github.com/mercajess/taller-java](https://github.com/mercajess/taller-java) |
-| Fecha | _____ |
+| Fecha | 2026-12-01|
