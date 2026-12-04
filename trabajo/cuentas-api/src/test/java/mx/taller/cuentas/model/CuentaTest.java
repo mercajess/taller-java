@@ -102,4 +102,11 @@ class CuentaTest {
             () -> cuenta.cargar(new BigDecimal("100.01")));
         assertSaldo("100.00");
     }
+
+    @Test
+    @DisplayName("Ciclo 9 (R3): cargar el saldo exacto deja la cuenta en cero")
+    void cargar_montoIgualAlSaldo_dejaSaldoEnCero() {
+        cuenta.cargar(new BigDecimal("100.00"));
+        assertSaldo("0.00");
+    }
 }
