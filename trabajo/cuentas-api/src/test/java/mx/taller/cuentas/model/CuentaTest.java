@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.MontoInvalidoException;
+import mx.taller.cuentas.exception.SaldoInsuficienteException;
 
 class CuentaTest {
 
@@ -91,6 +92,14 @@ class CuentaTest {
             () -> assertThrows(MontoInvalidoException.class,
                 () -> cuenta.cargar(new BigDecimal("-10.00")))
         );
+        assertSaldo("100.00");
+    }
+
+    @Test
+    @DisplayName("Ciclo 8 (R3): cargar más del saldo disponible lanza SaldoInsuficienteException y no cambia el saldo")
+    void cargar_montoMayorAlSaldo_lanzaSaldoInsuficienteExceptionYNoCambiaSaldo() {
+        assertThrows(SaldoInsuficienteException.class,
+            () -> cuenta.cargar(new BigDecimal("100.01")));
         assertSaldo("100.00");
     }
 }
