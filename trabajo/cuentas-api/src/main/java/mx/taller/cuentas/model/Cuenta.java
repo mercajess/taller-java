@@ -36,7 +36,11 @@ public class Cuenta {
         this.saldo = this.saldo.add(monto);
     }
 
-   public void cargar(BigDecimal monto) {
+  public void cargar(BigDecimal monto) {
+        if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new MontoInvalidoException("El monto debe ser mayor que cero");
+        }
         this.saldo = this.saldo.subtract(monto);
     }
+    
 }
