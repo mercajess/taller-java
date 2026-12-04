@@ -35,4 +35,7 @@ public class Cuenta {
         }
         this.saldo = this.saldo.add(monto);
     }
+
+    public void cargar(BigDecimal monto) {
+    }
 }
