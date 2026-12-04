@@ -82,4 +82,15 @@ class CuentaTest {
         assertSaldo("70.00");
     }
     
+    @Test
+    @DisplayName("Ciclo 7 (R2): cargar cero o negativo lanza MontoInvalidoException y no cambia el saldo")
+    void cargar_montoCeroONegativo_lanzaMontoInvalidoExceptionYNoCambiaSaldo() {
+        assertAll(
+            () -> assertThrows(MontoInvalidoException.class,
+                () -> cuenta.cargar(BigDecimal.ZERO)),
+            () -> assertThrows(MontoInvalidoException.class,
+                () -> cuenta.cargar(new BigDecimal("-10.00")))
+        );
+        assertSaldo("100.00");
+    }
 }
