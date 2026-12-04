@@ -55,4 +55,11 @@ class CuentaTest {
         assertThrows(MontoInvalidoException.class,
             () -> new Cuenta("1000000000", "Ana López", new BigDecimal("-0.01")));
     }
+
+    @Test
+    @DisplayName("Ciclo 4 (R2): abonar un monto positivo incrementa el saldo")
+    void abonar_montoPositivo_incrementaSaldo() {
+        cuenta.abonar(new BigDecimal("50.00"));
+        assertSaldo("150.00");
+    }
 }
