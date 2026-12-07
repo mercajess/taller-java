@@ -2,6 +2,7 @@ package mx.taller.cuentas.service;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
 
@@ -9,6 +10,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.model.Cuenta;
 
 class TransferenciaServiceTest {
@@ -36,5 +38,13 @@ class TransferenciaServiceTest {
     void transferir_montoValido_mueveSaldoDeOrigenADestino() {
         service.transferir(origen, destino, new BigDecimal("75.00"));
         assertSaldos("125.00", "125.00");
+    }
+
+    @Test
+    @DisplayName("Ciclo 11: transferir a la misma cuenta lanza DatoInvalidoException y no cambia el saldo")
+    void transferir_mismaCuenta_lanzaDatoInvalidoExceptionYNoCambiaSaldo() {
+        assertThrows(DatoInvalidoException.class,
+            () -> service.transferir(origen, origen, new BigDecimal("50.00")));
+        assertEquals(0, new BigDecimal("200.00").compareTo(origen.getSaldo()));
     }
 }
