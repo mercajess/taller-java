@@ -157,4 +157,16 @@ class CuentaServiceImplTest {
 
         verify(cuentaRepository, never()).deleteById(any());
     }
+
+    @Test
+    @DisplayName("P9: cerrar cuenta existente con saldo cero la elimina del repositorio")
+    void cerrar_cuentaConSaldoCero_eliminaCuenta() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", BigDecimal.ZERO);
+        cuenta.setId(1L);
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+
+        service.cerrar(1L);
+
+        verify(cuentaRepository).deleteById(1L);
+    }
 }
