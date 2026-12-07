@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -98,5 +99,18 @@ class CuentaServiceImplTest {
 
         assertEquals(2, resultado.size());
         verify(cuentaRepository).findAll();
+    }
+
+    @Test
+    @DisplayName("P5 (R5): actualizarTitular de cuenta inexistente lanza CuentaNoEncontradaException y no guarda")
+    void actualizarTitular_cuentaInexistente_lanzaCuentaNoEncontradaExceptionYNoGuarda() {
+        when(cuentaRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(
+            CuentaNoEncontradaException.class,
+            () -> service.actualizarTitular(99L, "Ana María López")
+        );
+
+        verify(cuentaRepository, never()).save(any());
     }
 }
