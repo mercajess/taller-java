@@ -128,4 +128,17 @@ class CuentaServiceImplTest {
         verify(cuentaRepository).findById(1L);
         verify(cuentaRepository).save(cuenta);
     }
+
+    @Test
+    @DisplayName("P7 (R5): cerrar cuenta inexistente lanza CuentaNoEncontradaException y no elimina")
+    void cerrar_cuentaInexistente_lanzaCuentaNoEncontradaExceptionYNoElimina() {
+        when(cuentaRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(
+            CuentaNoEncontradaException.class,
+            () -> service.cerrar(99L)
+        );
+
+        verify(cuentaRepository, never()).delete(any());
+    }
 }
