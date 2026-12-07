@@ -51,5 +51,6 @@ public class CuentaServiceImpl implements CuentaService {
         if (cuenta.getSaldo().compareTo(BigDecimal.ZERO) > 0) {
             throw new ReglaNegocioException("No se puede cerrar una cuenta con saldo disponible");
         }
+        cuentaRepository.deleteById(id);
     }
 }
