@@ -1,18 +1,17 @@
 package mx.taller.cuentas.model;
 
 import java.math.BigDecimal;
-import lombok.Getter;
+
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.util.MontoUtil;
 
-@Getter
 public class Cuenta {
 
     private Long id;
     private final String numero;
-    private final String titular;
+    private String titular;
     private BigDecimal saldo;
 
     public Cuenta(String numero, String titular, BigDecimal saldoInicial) {
@@ -27,8 +26,27 @@ public class Cuenta {
         this.saldo = saldoInicial;
     }
 
+    public void actualizarTitular(String nuevoTitular) {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getNumero() {
+        return numero;
+    }
+
+    public String getTitular() {
+        return titular;
+    }
+
+    public BigDecimal getSaldo() {
+        return saldo;
     }
 
     public void abonar(BigDecimal monto) {

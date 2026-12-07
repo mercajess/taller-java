@@ -109,4 +109,13 @@ class CuentaTest {
         cuenta.cargar(new BigDecimal("100.00"));
         assertSaldo("0.00");
     }
+
+    
+
+    @Test
+    @DisplayName("Ciclo 14: actualizarTitular cambia el titular")
+    void actualizarTitular_nombreValido_cambiaTitular() {
+        cuenta.actualizarTitular("Ana María López");
+        assertEquals("Ana María López", cuenta.getTitular());
+    }
 }
