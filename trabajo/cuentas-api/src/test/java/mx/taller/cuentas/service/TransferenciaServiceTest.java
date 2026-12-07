@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.model.Cuenta;
+import mx.taller.cuentas.exception.SaldoInsuficienteException;
 
 class TransferenciaServiceTest {
 
@@ -46,5 +47,12 @@ class TransferenciaServiceTest {
         assertThrows(DatoInvalidoException.class,
             () -> service.transferir(origen, origen, new BigDecimal("50.00")));
         assertEquals(0, new BigDecimal("200.00").compareTo(origen.getSaldo()));
+    }
+    @Test
+    @DisplayName("Ciclo 12: transferir con saldo insuficiente lanza SaldoInsuficienteException y no altera ninguna cuenta")
+    void transferir_saldoInsuficiente_lanzaSaldoInsuficienteExceptionYNoAlteraSaldos() {
+        assertThrows(SaldoInsuficienteException.class,
+            () -> service.transferir(origen, destino, new BigDecimal("200.01")));
+        assertSaldos("200.00", "50.00");
     }
 }
