@@ -139,6 +139,6 @@ class CuentaServiceImplTest {
             () -> service.cerrar(99L)
         );
 
-        verify(cuentaRepository, never()).delete(any());
+        verify(cuentaRepository, never()).deleteById(any());
     }
 }
