@@ -22,6 +22,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import mx.taller.cuentas.exception.CuentaNoEncontradaException;
+import mx.taller.cuentas.exception.ReglaNegocioException;
 import mx.taller.cuentas.model.Cuenta;
 import mx.taller.cuentas.repository.CuentaRepository;
 import mx.taller.cuentas.service.NumeroCuentaService;
@@ -137,6 +138,21 @@ class CuentaServiceImplTest {
         assertThrows(
             CuentaNoEncontradaException.class,
             () -> service.cerrar(99L)
+        );
+
+        verify(cuentaRepository, never()).deleteById(any());
+    }
+
+    @Test
+    @DisplayName("P8 (R6): cerrar cuenta con saldo positivo lanza ReglaNegocioException y no elimina")
+    void cerrar_cuentaConSaldoPositivo_lanzaReglaNegocioExceptionYNoElimina() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+        cuenta.setId(1L);
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+
+        assertThrows(
+            ReglaNegocioException.class,
+            () -> service.cerrar(1L)
         );
 
         verify(cuentaRepository, never()).deleteById(any());
