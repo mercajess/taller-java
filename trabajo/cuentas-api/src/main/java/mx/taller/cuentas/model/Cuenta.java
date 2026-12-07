@@ -27,6 +27,7 @@ public class Cuenta {
     }
 
     public void actualizarTitular(String nuevoTitular) {
+        this.titular = nuevoTitular;
     }
 
     public Long getId() {
