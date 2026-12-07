@@ -118,4 +118,14 @@ class CuentaTest {
         cuenta.actualizarTitular("Ana María López");
         assertEquals("Ana María López", cuenta.getTitular());
     }
+
+    @Test
+    @DisplayName("Ciclo 15 (R1): actualizarTitular vacío o nulo lanza DatoInvalidoException y no cambia el titular")
+    void actualizarTitular_vacioONulo_lanzaDatoInvalidoExceptionYNoCambiaTitular() {
+        assertAll(
+            () -> assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular("   ")),
+            () -> assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular(null))
+        );
+        assertEquals("Ana López", cuenta.getTitular());
+    }
 }
