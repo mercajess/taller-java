@@ -39,7 +39,9 @@ public class CuentaServiceImpl implements CuentaService {
 
     @Override
     public Cuenta actualizarTitular(Long id, String titular) {
-        throw new UnsupportedOperationException("Pendiente: actualizarTitular");
+        Cuenta cuenta = consultar(id);
+        cuenta.actualizarTitular(titular);
+        return cuentaRepository.save(cuenta);
     }
 
     @Override
