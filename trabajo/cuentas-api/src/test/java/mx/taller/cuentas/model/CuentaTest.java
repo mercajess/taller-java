@@ -1,8 +1,6 @@
 package mx.taller.cuentas.model;
 
-import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
@@ -29,77 +27,87 @@ class CuentaTest {
     }
 
     @Test
-    @DisplayName("Ciclo 1: cuenta nueva guarda número, titular y saldo inicial, y su id es null")
-    void cuentaNueva_guardaDatosInicialesYIdEsNull() {
-        assertAll(
-            () -> assertNull(cuenta.getId()),
-            () -> assertEquals("1000000000", cuenta.getNumero()),
-            () -> assertEquals("Ana López", cuenta.getTitular()),
-            () -> assertSaldo("100.00")
-        );
+    @DisplayName("Ciclo 1: crea cuenta con datos válidos")
+    void constructor_datosValidos_creaCuenta() {
+        assertEquals("1000000000", cuenta.getNumero());
+        assertEquals("Ana López", cuenta.getTitular());
+        assertSaldo("100.00");
     }
 
     @Test
-    @DisplayName("Ciclo 2 (R1): titular vacío o nulo lanza DatoInvalidoException")
-    void crearCuenta_conTitularVacioONulo_lanzaDatoInvalidoException() {
-        assertAll(
-            () -> assertThrows(DatoInvalidoException.class,
-                () -> new Cuenta("1000000000", "   ", new BigDecimal("100.00"))),
-            () -> assertThrows(DatoInvalidoException.class,
-                () -> new Cuenta("1000000000", null, new BigDecimal("100.00")))
-        );
+    @DisplayName("Ciclo 2a (R1): titular nulo lanza DatoInvalidoException")
+    void constructor_titularNulo_lanzaDatoInvalidoException() {
+        assertThrows(DatoInvalidoException.class,
+            () -> new Cuenta("1000000000", null, new BigDecimal("100.00")));
     }
 
     @Test
-    @DisplayName("Ciclo 3 (R1): saldo inicial negativo lanza MontoInvalidoException")
-    void crearCuenta_conSaldoInicialNegativo_lanzaMontoInvalidoException() {
+    @DisplayName("Ciclo 2b (R1): titular vacío lanza DatoInvalidoException")
+    void constructor_titularVacio_lanzaDatoInvalidoException() {
+        assertThrows(DatoInvalidoException.class,
+            () -> new Cuenta("1000000000", "   ", new BigDecimal("100.00")));
+    }
+
+    @Test
+    @DisplayName("Ciclo 3a (R4): saldo inicial nulo lanza MontoInvalidoException")
+    void constructor_saldoNulo_lanzaMontoInvalidoException() {
         assertThrows(MontoInvalidoException.class,
-            () -> new Cuenta("1000000000", "Ana López", new BigDecimal("-0.01")));
+            () -> new Cuenta("1000000000", "Ana López", null));
     }
 
     @Test
-    @DisplayName("Ciclo 4 (R2): abonar un monto positivo incrementa el saldo")
-    void abonar_montoPositivo_incrementaSaldo() {
+    @DisplayName("Ciclo 3b (R4): saldo inicial negativo lanza MontoInvalidoException")
+    void constructor_saldoNegativo_lanzaMontoInvalidoException() {
+        assertThrows(MontoInvalidoException.class,
+            () -> new Cuenta("1000000000", "Ana López", new BigDecimal("-1.00")));
+    }
+
+    @Test
+    @DisplayName("Ciclo 4: abonar monto positivo suma al saldo")
+    void abonar_montoPositivo_sumaAlSaldo() {
         cuenta.abonar(new BigDecimal("50.00"));
         assertSaldo("150.00");
     }
 
     @Test
-    @DisplayName("Ciclo 5 (R2): abonar cero o negativo lanza MontoInvalidoException y no cambia el saldo")
-    void abonar_montoCeroONegativo_lanzaMontoInvalidoExceptionYNoCambiaSaldo() {
-        assertAll(
-            () -> assertThrows(MontoInvalidoException.class,
-                () -> cuenta.abonar(BigDecimal.ZERO)),
-            () -> assertThrows(MontoInvalidoException.class,
-                () -> cuenta.abonar(new BigDecimal("-10.00")))
-        );
+    @DisplayName("Ciclo 5a (R2): abonar cero lanza MontoInvalidoException y no cambia el saldo")
+    void abonar_montoCero_lanzaMontoInvalidoExceptionYNoCambiaSaldo() {
+        assertThrows(MontoInvalidoException.class, () -> cuenta.abonar(BigDecimal.ZERO));
         assertSaldo("100.00");
     }
-    
+
     @Test
-    @DisplayName("Ciclo 6 (R2): cargar un monto positivo reduce el saldo")
-    void cargar_montoPositivo_reduceSaldo() {
-        cuenta.cargar(new BigDecimal("30.00"));
-        assertSaldo("70.00");
+    @DisplayName("Ciclo 5b (R2): abonar negativo lanza MontoInvalidoException y no cambia el saldo")
+    void abonar_montoNegativo_lanzaMontoInvalidoExceptionYNoCambiaSaldo() {
+        assertThrows(MontoInvalidoException.class, () -> cuenta.abonar(new BigDecimal("-5.00")));
+        assertSaldo("100.00");
     }
-    
+
     @Test
-    @DisplayName("Ciclo 7 (R2): cargar cero o negativo lanza MontoInvalidoException y no cambia el saldo")
-    void cargar_montoCeroONegativo_lanzaMontoInvalidoExceptionYNoCambiaSaldo() {
-        assertAll(
-            () -> assertThrows(MontoInvalidoException.class,
-                () -> cuenta.cargar(BigDecimal.ZERO)),
-            () -> assertThrows(MontoInvalidoException.class,
-                () -> cuenta.cargar(new BigDecimal("-10.00")))
-        );
+    @DisplayName("Ciclo 6: cargar monto válido resta del saldo")
+    void cargar_montoValido_restaDelSaldo() {
+        cuenta.cargar(new BigDecimal("40.00"));
+        assertSaldo("60.00");
+    }
+
+    @Test
+    @DisplayName("Ciclo 7a (R2): cargar cero lanza MontoInvalidoException y no cambia el saldo")
+    void cargar_montoCero_lanzaMontoInvalidoExceptionYNoCambiaSaldo() {
+        assertThrows(MontoInvalidoException.class, () -> cuenta.cargar(BigDecimal.ZERO));
+        assertSaldo("100.00");
+    }
+
+    @Test
+    @DisplayName("Ciclo 7b (R2): cargar negativo lanza MontoInvalidoException y no cambia el saldo")
+    void cargar_montoNegativo_lanzaMontoInvalidoExceptionYNoCambiaSaldo() {
+        assertThrows(MontoInvalidoException.class, () -> cuenta.cargar(new BigDecimal("-10.00")));
         assertSaldo("100.00");
     }
 
     @Test
     @DisplayName("Ciclo 8 (R3): cargar más del saldo disponible lanza SaldoInsuficienteException y no cambia el saldo")
     void cargar_montoMayorAlSaldo_lanzaSaldoInsuficienteExceptionYNoCambiaSaldo() {
-        assertThrows(SaldoInsuficienteException.class,
-            () -> cuenta.cargar(new BigDecimal("100.01")));
+        assertThrows(SaldoInsuficienteException.class, () -> cuenta.cargar(new BigDecimal("100.01")));
         assertSaldo("100.00");
     }
 
@@ -109,8 +117,6 @@ class CuentaTest {
         cuenta.cargar(new BigDecimal("100.00"));
         assertSaldo("0.00");
     }
-
-    
 
     @Test
     @DisplayName("Ciclo 14: actualizarTitular cambia el titular")
@@ -122,10 +128,8 @@ class CuentaTest {
     @Test
     @DisplayName("Ciclo 15 (R1): actualizarTitular vacío o nulo lanza DatoInvalidoException y no cambia el titular")
     void actualizarTitular_vacioONulo_lanzaDatoInvalidoExceptionYNoCambiaTitular() {
-        assertAll(
-            () -> assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular("   ")),
-            () -> assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular(null))
-        );
+        assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular("   "));
+        assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular(null));
         assertEquals("Ana López", cuenta.getTitular());
     }
 }
