@@ -10,6 +10,9 @@ import mx.taller.cuentas.repository.CuentaRepository;
 import mx.taller.cuentas.service.CuentaService;
 import mx.taller.cuentas.service.NumeroCuentaService;
 
+import org.springframework.stereotype.Service;
+
+@Service
 public class CuentaServiceImpl implements CuentaService {
 
     private final CuentaRepository cuentaRepository;
