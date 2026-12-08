@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 import mx.taller.cuentas.exception.CuentaNoEncontradaException;
-import mx.taller.cuentas.exception.ReglaNegocioException;
+import mx.taller.cuentas.exception.CuentaConSaldoException;
 import mx.taller.cuentas.model.Cuenta;
 import mx.taller.cuentas.repository.CuentaRepository;
 import mx.taller.cuentas.service.CuentaService;
@@ -49,7 +49,7 @@ public class CuentaServiceImpl implements CuentaService {
     public void cerrar(Long id) {
         Cuenta cuenta = consultar(id);
         if (cuenta.getSaldo().compareTo(BigDecimal.ZERO) > 0) {
-            throw new ReglaNegocioException("No se puede cerrar una cuenta con saldo disponible");
+            throw new CuentaConSaldoException("No se puede cerrar una cuenta con saldo disponible");
         }
         cuentaRepository.deleteById(id);
     }

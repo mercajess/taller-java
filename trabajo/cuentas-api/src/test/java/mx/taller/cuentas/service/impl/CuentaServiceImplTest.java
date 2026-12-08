@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -22,7 +23,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import mx.taller.cuentas.exception.CuentaNoEncontradaException;
-import mx.taller.cuentas.exception.ReglaNegocioException;
+import mx.taller.cuentas.exception.CuentaConSaldoException;
 import mx.taller.cuentas.model.Cuenta;
 import mx.taller.cuentas.repository.CuentaRepository;
 import mx.taller.cuentas.service.NumeroCuentaService;
@@ -144,14 +145,14 @@ class CuentaServiceImplTest {
     }
 
     @Test
-    @DisplayName("P8 (R6): cerrar cuenta con saldo positivo lanza ReglaNegocioException y no elimina")
-    void cerrar_cuentaConSaldoPositivo_lanzaReglaNegocioExceptionYNoElimina() {
+    @DisplayName("P8 (R6): cerrar cuenta con saldo positivo lanza CuentaConSaldoException y no elimina")
+    void cerrar_cuentaConSaldoPositivo_lanzaCuentaConSaldoExceptionYNoElimina() {
         Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
         cuenta.setId(1L);
         when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
 
         assertThrows(
-            ReglaNegocioException.class,
+            CuentaConSaldoException.class,
             () -> service.cerrar(1L)
         );
 
@@ -168,5 +169,21 @@ class CuentaServiceImplTest {
         service.cerrar(1L);
 
         verify(cuentaRepository).deleteById(1L);
+    }
+
+    @Test
+    @DisplayName("P10: cerrar propaga la excepción si el repositorio falla al eliminar")
+    void cerrar_fallaAlEliminar_propagaExcepcion() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", BigDecimal.ZERO);
+        cuenta.setId(1L);
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+        doThrow(new RuntimeException("Error de base de datos")).when(cuentaRepository).deleteById(1L);
+
+        RuntimeException ex = assertThrows(
+            RuntimeException.class,
+            () -> service.cerrar(1L)
+        );
+
+        assertEquals("Error de base de datos", ex.getMessage());
     }
 }
