@@ -2,17 +2,35 @@ package mx.taller.cuentas.model;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.util.MontoUtil;
 
+@Entity
+@Table(name = "cuentas")
 public class Cuenta {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private final String numero;
+
+    @Column(unique = true)
+    private String numero;
+
     private String titular;
+
+    @Column(precision = 15, scale = 2)
     private BigDecimal saldo;
+
+    protected Cuenta() {
+    }
 
     public Cuenta(String numero, String titular, BigDecimal saldoInicial) {
         validarTitular(titular);
